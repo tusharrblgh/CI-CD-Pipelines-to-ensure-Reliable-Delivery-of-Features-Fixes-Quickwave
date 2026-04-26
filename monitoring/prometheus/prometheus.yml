@@ -1,0 +1,7 @@
+global: {scrape_interval: 15s}
+scrape_configs:
+- job_name: quickwave-api
+  metrics_path: /actuator/prometheus
+  static_configs: [{targets: ['quickwave-api.quickwave.svc.cluster.local:80']}]
+- job_name: kubernetes-pods
+  kubernetes_sd_configs: [{role: pod}]

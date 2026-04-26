@@ -1,0 +1,5 @@
+resources: [../../base]
+images:
+- name: REPLACE_ECR_URI/quickwave-api
+  newName: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/quickwave-api
+  newTag: prod

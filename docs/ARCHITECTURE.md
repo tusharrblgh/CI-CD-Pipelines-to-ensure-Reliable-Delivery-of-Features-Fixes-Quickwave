@@ -1,0 +1,2 @@
+# Quickwave Architecture
+Developer pushes code to Git/GitHub/GitLab. Jenkins/GitHub Actions/GitLab CI runs Maven build, tests, SonarQube analysis, Trivy scans, Docker multi-stage build, pushes to ECR/Nexus, and deploys to EKS/ECS. ALB exposes Kubernetes ingress, Route53 maps DNS, CloudFront serves static assets from S3, RDS stores release data, SQS buffers delivery events, SNS/Lambda sends notifications, API Gateway exposes automation hooks. CloudWatch, Prometheus, Grafana and Datadog cover metrics, alarms, logs, dashboards and APM.

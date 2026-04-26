@@ -1,0 +1,1 @@
+variable "project"{} resource "aws_s3_bucket" "static" { bucket="${var.project}-static-${data.aws_caller_identity.current.account_id}" } data "aws_caller_identity" "current"{} resource "aws_s3_bucket_versioning" "v" { bucket=aws_s3_bucket.static.id versioning_configuration { status="Enabled" } } output "bucket_domain" { value=aws_s3_bucket.static.bucket_regional_domain_name }

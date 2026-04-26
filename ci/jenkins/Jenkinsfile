@@ -1,0 +1,3 @@
+pipeline { agent any
+ stages { stage('Build'){steps{sh 'cd app && mvn -B clean test package'}} stage('SonarQube'){steps{sh 'cd app && mvn sonar:sonar -Dsonar.projectKey=quickwave || true'}} stage('Docker'){steps{sh 'docker build -f docker/Dockerfile -t quickwave-api:$BUILD_NUMBER .'}} stage('Trivy'){steps{sh 'trivy image --exit-code 0 --severity HIGH,CRITICAL quickwave-api:$BUILD_NUMBER'}} stage('Deploy'){steps{sh './scripts/deploy-k8s.sh $ECR_URI:$BUILD_NUMBER prod'}} }
+}

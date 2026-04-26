@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: quickwave-cache, namespace: quickwave}
+spec:
+  serviceName: quickwave-cache
+  replicas: 1
+  selector: {matchLabels: {app: quickwave-cache}}
+  template:
+    metadata: {labels: {app: quickwave-cache}}
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports: [{containerPort: 6379}]

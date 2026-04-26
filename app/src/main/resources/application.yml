@@ -1,0 +1,11 @@
+spring:
+  application.name: quickwave-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/quickwave}
+    username: ${SPRING_DATASOURCE_USERNAME:quickwave}
+    password: ${SPRING_DATASOURCE_PASSWORD:quickwave}
+  jpa.hibernate.ddl-auto: update
+management:
+  endpoints.web.exposure.include: health,info,prometheus,metrics,loggers
+  endpoint.health.probes.enabled: true
+server.port: 8080

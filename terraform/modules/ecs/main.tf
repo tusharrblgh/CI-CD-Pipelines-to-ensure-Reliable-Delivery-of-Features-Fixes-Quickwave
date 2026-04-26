@@ -1,0 +1,1 @@
+variable "project"{} variable "vpc_id"{} variable "subnet_ids"{type=list(string)} variable "image"{} resource "aws_ecs_cluster" "this" { name="${var.project}-ecs" } output "cluster_name" { value=aws_ecs_cluster.this.name }
